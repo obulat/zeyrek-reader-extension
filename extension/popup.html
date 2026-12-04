@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Zeyrek Reader</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Zeyrek Reader</h1>
+      <label><input type="checkbox" id="hover" /> Shift + hover shows a word's analyses</label>
+    </header>
+    <p id="status">Reading the page…</p>
+    <button id="anyway" hidden>Analyze it anyway</button>
+    <input id="filter" type="search" placeholder="Filter lemmas and forms" hidden />
+    <ol id="lemmas"></ol>
+    <details id="unknown" hidden>
+      <summary></summary>
+      <p></p>
+    </details>
+  </body>
+</html>

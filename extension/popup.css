@@ -1,0 +1,67 @@
+body {
+  width: 380px;
+  max-height: 560px;
+  margin: 0;
+  padding: 12px;
+  font: 14px/1.4 system-ui, sans-serif;
+  background: #fffdf7;
+  color: #1d1b16;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+header label {
+  font-size: 12px;
+  color: #4a453a;
+}
+
+#status {
+  color: #6b6455;
+}
+
+#filter {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+  padding: 4px 6px;
+}
+
+#lemmas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#lemmas li {
+  padding: 4px 0;
+  border-bottom: 1px solid #ece5d3;
+}
+
+.lemma {
+  font-weight: 600;
+}
+
+.pos {
+  margin-left: 6px;
+  font-size: 12px;
+  color: #8a5a00;
+}
+
+.count {
+  float: right;
+  color: #6b6455;
+}
+
+.forms {
+  font-size: 12px;
+  color: #4a453a;
+}
+
+#unknown {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #4a453a;
+}

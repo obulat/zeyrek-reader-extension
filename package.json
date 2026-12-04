@@ -1,0 +1,10 @@
+{
+  "name": "zeyrek-reader",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "scripts/build.sh",
+    "package": "scripts/package.sh",
+    "test": "node --test"
+  }
+}
