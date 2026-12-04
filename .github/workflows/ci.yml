@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  # The zeyrek branch with zeyrek-wasm, until obulat/zeyrek#133 is merged.
+  ZEYREK_REF: wasm-extension
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+
+    - uses: actions/checkout@v7
+      with:
+        repository: obulat/zeyrek
+        ref: ${{ env.ZEYREK_REF }}
+        path: zeyrek
+
+    - name: Add the WebAssembly target
+      run: rustup target add wasm32-unknown-unknown
+
+    # wasm-bindgen-cli must be the version of the wasm-bindgen crate.
+    - name: Read the version of wasm-bindgen
+      id: wasm-bindgen
+      run: >-
+        sed -n '/^name = "wasm-bindgen"$/{n;s/^version = "\(.*\)"$/version=\1/p;}' zeyrek/rust/Cargo.lock
+        >> "$GITHUB_OUTPUT"
+
+    - uses: taiki-e/install-action@v2
+      with:
+        tool: wasm-bindgen@${{ steps.wasm-bindgen.outputs.version }}
+
+    - uses: actions/setup-node@v7
+      with:
+        node-version: lts/*
+
+    - name: Build
+      run: ZEYREK_DIR=zeyrek scripts/build.sh
+
+    - name: Test
+      run: npm test
+
+    - name: Package
+      run: scripts/package.sh
+
+    - uses: actions/upload-artifact@v7
+      with:
+        name: zeyrek-reader
+        path: dist/*.zip

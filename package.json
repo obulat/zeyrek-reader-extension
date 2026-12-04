@@ -5,6 +5,6 @@
   "scripts": {
     "build": "scripts/build.sh",
     "package": "scripts/package.sh",
-    "test": "node --test"
+    "test": "node --test 'test/*.test.mjs'"
   }
 }
