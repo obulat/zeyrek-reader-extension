@@ -24,7 +24,7 @@ sends nothing anywhere and keeps only its one setting.
 ## Installing
 
 Download `zeyrek-reader-<version>.zip` from the
-[latest release](https://github.com/obulat/zeyrek-reader/releases/latest).
+[latest release](https://github.com/obulat/zeyrek-reader-extension/releases/latest).
 
 - **Chrome, Edge and other Chromium browsers:** unzip it, open `chrome://extensions`,
   turn on Developer mode, choose **Load unpacked**, and select the unzipped folder.
