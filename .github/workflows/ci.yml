@@ -5,10 +5,6 @@ on:
     branches: [main]
   pull_request:
 
-env:
-  # The zeyrek branch with zeyrek-wasm, until obulat/zeyrek#133 is merged.
-  ZEYREK_REF: wasm-extension
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,7 +14,6 @@ jobs:
     - uses: actions/checkout@v7
       with:
         repository: obulat/zeyrek
-        ref: ${{ env.ZEYREK_REF }}
         path: zeyrek
 
     - name: Add the WebAssembly target

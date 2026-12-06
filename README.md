@@ -64,10 +64,8 @@ accusative, `Loc` locative, and so on. zeyrek's documentation
 ## Building
 
 The analyzer comes from `zeyrek-wasm` in a checkout of zeyrek, `../zeyrek` by default.
-Until [Add zeyrek-wasm, the analyzer for JavaScript through WebAssembly - #133](https://github.com/obulat/zeyrek/pull/133)
-is merged, check out its `wasm-extension` branch. Building needs Rust with the
-`wasm32-unknown-unknown` target, `wasm-bindgen-cli` of the version of `wasm-bindgen`
-in zeyrek's `rust/Cargo.lock`, and Node.
+Building needs Rust with the `wasm32-unknown-unknown` target, `wasm-bindgen-cli` of the
+version of `wasm-bindgen` in zeyrek's `rust/Cargo.lock`, and Node.
 
 ```sh
 rustup target add wasm32-unknown-unknown
